@@ -1,6 +1,3 @@
-on early-init
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules dhd.ko
-
 on post-fs-data
     # for WIFI DONGLE EVENT LOG
     write /data/vendor/conn/.logtrace.info 1
@@ -38,6 +35,3 @@ on boot
     # for fwpath
     chown wifi wifi /sys/module/dhd/parameters/firmware_path
     chown wifi wifi /sys/module/dhd/parameters/nvram_path
-
-on property:vold.decrypt=trigger_restart_framework
-exec - wifi wifi -- /vendor/bin/hw/macloader
